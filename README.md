@@ -6,6 +6,14 @@ Built spec-first with [Spec Kit](https://github.com/github/spec-kit).
 - Constitution: `.specify/memory/constitution.md`
 - Feature specs: `specs/` (the Ask tab, read-aloud and count from photo are documented in `docs/`)
 
+## Screenshots
+
+Made for a phone, shown here at 390 px wide with sample data.
+
+| Brief                                                | Stock                                                | Order review                                                | Count                                                |
+| ---------------------------------------------------- | ---------------------------------------------------- | ----------------------------------------------------------- | ---------------------------------------------------- |
+| <img src="docs/screenshots/brief.png" width="200" /> | <img src="docs/screenshots/stock.png" width="200" /> | <img src="docs/screenshots/order-review.png" width="200" /> | <img src="docs/screenshots/count.png" width="200" /> |
+
 ## Run it
 
 ```bash
