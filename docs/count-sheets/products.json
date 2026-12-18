@@ -1,0 +1,10 @@
+[
+  { "id": "tomatoes", "name": "Tomatoes", "code": null, "unit": "kg" },
+  { "id": "flour", "name": "Flour", "code": null, "unit": "kg" },
+  { "id": "olive-oil", "name": "Olive oil", "code": null, "unit": "bottles" },
+  { "id": "onions", "name": "Onions", "code": null, "unit": "kg" },
+  { "id": "rice", "name": "Rice", "code": null, "unit": "kg" },
+  { "id": "eggs", "name": "Eggs", "code": null, "unit": "trays" },
+  { "id": "butter", "name": "Butter", "code": null, "unit": "packs" },
+  { "id": "milk", "name": "Milk", "code": null, "unit": "L" }
+]

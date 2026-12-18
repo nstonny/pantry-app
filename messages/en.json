@@ -1,0 +1,655 @@
+{
+  "app": {
+    "name": "Pantry",
+    "shortName": "Pantry",
+    "description": "Count stock, keep an eye on minimums and send re-orders in one tap."
+  },
+  "common": {
+    "save": "Save",
+    "cancel": "Cancel",
+    "back": "Back",
+    "continue": "Continue",
+    "delete": "Delete",
+    "edit": "Edit",
+    "add": "Add",
+    "loading": "Loading …",
+    "required": "Required",
+    "optional": "Optional",
+    "offline": "No connection",
+    "oneMore": "One more",
+    "search": "Search",
+    "searchPlaceholder": "Search by name or code",
+    "clearSearch": "Clear search",
+    "noMatches": "No products match your search.",
+    "oneFewer": "One fewer",
+    "stepperLabel": "{label}: {value}",
+    "yes": "Yes",
+    "no": "No",
+    "remove": "Remove",
+    "saving": "Saving …",
+    "close": "Close",
+    "quantity": "{value} {unit}"
+  },
+  "nav": {
+    "label": "Main navigation",
+    "brief": "Brief",
+    "stock": "Stock",
+    "orders": "Orders",
+    "suppliers": "Suppliers",
+    "settings": "Settings",
+    "ask": "Ask"
+  },
+  "keypad": {
+    "label": "Number pad",
+    "decimal": "Decimal separator",
+    "backspace": "Delete last digit"
+  },
+  "unlock": {
+    "title": "Enter PIN",
+    "subtitle": "This Pantry is locked.",
+    "pinLabel": "PIN",
+    "digitsEntered": "{count, plural, =0 {No digits entered} one {# digit entered} other {# digits entered}}",
+    "submit": "Unlock",
+    "wrongPin": "Wrong PIN",
+    "attemptsLeft": "{count, plural, one {# attempt left} other {# attempts left}}",
+    "tooManyAttempts": "Too many attempts. Try again in {minutes, plural, one {# minute} other {# minutes}}.",
+    "forgot": "Forgot the PIN? It is reset on the server where Pantry is installed."
+  },
+  "brief": {
+    "title": "Brief",
+    "emptyTitle": "Welcome to Pantry",
+    "emptyText": "Add your suppliers and products. After that, the brief shows what needs re-ordering every morning.",
+    "addSupplier": "Add supplier",
+    "addProduct": "Add product",
+    "atMinimum": "At or below minimum",
+    "seeAll": "See all ({count})",
+    "showLess": "Show less",
+    "readyToSend": "Ready to send",
+    "onTheWay": "On the way",
+    "nothingLow": "Nothing is at minimum.",
+    "nothingReady": "No order is waiting.",
+    "nothingOnTheWay": "Nothing is on the way.",
+    "review": "Review",
+    "nothingToOrder": "Nothing to order today.",
+    "pending": "Today’s brief arrives at {time}. Until then you see the current state.",
+    "dateHeading": "{date}",
+    "stats": { "low": "At minimum", "ready": "Ready to send", "arriving": "On the way" },
+    "listen": "Read aloud",
+    "stopListening": "Stop reading",
+    "firstCutoff": "First cutoff",
+    "usage": "Usage {direction, select, up {up} other {down}} {percent}%"
+  },
+  "stock": {
+    "title": "Stock",
+    "add": "Add product",
+    "empty": "No products yet.",
+    "emptyAction": "Add your first product",
+    "needSupplierFirst": "Add a supplier first, then its products.",
+    "filters": {
+      "label": "Filter",
+      "all": "All",
+      "at_minimum": "At minimum",
+      "above": "Above"
+    },
+    "onOrder": "On order",
+    "low": "At minimum",
+    "daysLeft": "{count, plural, one {{days} day} other {{days} days}}",
+    "minShort": "Min {min}",
+    "noneInFilter": "No products in this filter.",
+    "scan": "Count from photo"
+  },
+  "orders": {
+    "title": "Orders",
+    "empty": "Nothing to order. When a product reaches its minimum, it lands here on its supplier’s order.",
+    "ready": "Ready to send",
+    "onTheWay": "On the way",
+    "received": "Received",
+    "lineCount": "{count, plural, =0 {No lines} one {# line} other {# lines}}",
+    "reviewTitle": "Review order",
+    "addFromSupplier": "Add from supplier",
+    "addHint": "Goes on the order at its max order.",
+    "noAddable": "Every product of this supplier is already on the order.",
+    "removeLine": "Remove {product}",
+    "restore": "Put back",
+    "removedHeading": "Removed",
+    "auto": "Automatic",
+    "manual": "Added by hand",
+    "quantityLabel": "Quantity {product}",
+    "notDraft": "This order has been sent and can no longer be changed.",
+    "status": {
+      "draft": "Draft",
+      "sent": "Sent",
+      "partially_received": "Partially received",
+      "received": "Received"
+    },
+    "sentOn": "Sent on {when}",
+    "noLines": "No lines. Add products from this supplier.",
+    "notFound": "This order does not exist."
+  },
+  "suppliers": {
+    "title": "Suppliers",
+    "add": "Add supplier",
+    "newTitle": "New supplier",
+    "editTitle": "Edit supplier",
+    "empty": "No suppliers yet.",
+    "emptyAction": "Add your first supplier",
+    "productCount": "{count, plural, =0 {No products} one {# product} other {# products}}",
+    "orderReady": "Order ready",
+    "name": "Name",
+    "leadDays": "Lead time in days",
+    "cutoff": "Order cutoff",
+    "cutoffHint": "As agreed with the supplier, e.g. 3pm.",
+    "usualDelivery": "Usual delivery",
+    "usualDeliveryHint": "Used in the order, e.g. Next day, 7am.",
+    "channel": "Order channel",
+    "orderLanguage": "Order language",
+    "orderLanguageHint": "Language of the order message to this supplier.",
+    "whatsapp": "WhatsApp number",
+    "email": "Email",
+    "businessWhatsapp": "Your business WhatsApp number",
+    "contact": "Contact",
+    "leadTime": "{days, plural, =0 {Same-day delivery} one {# day lead time} other {# days lead time}}",
+    "products": "Products",
+    "noProducts": "No products from this supplier yet.",
+    "addProduct": "Add product",
+    "archive": "Archive",
+    "archiveBlocked": "You can archive a supplier once no products are linked.",
+    "notFound": "This supplier does not exist."
+  },
+  "settings": {
+    "title": "Settings",
+    "language": {
+      "heading": "Language",
+      "description": "Applies to every device of this business.",
+      "de": "Deutsch",
+      "en": "English",
+      "saved": "Language saved"
+    },
+    "readAloud": {
+      "heading": "Read aloud",
+      "hint": "Applies to this device only.",
+      "label": "Read the brief aloud when I open it"
+    },
+    "device": {
+      "heading": "This device",
+      "lock": "Lock",
+      "lockHint": "This device will ask for the PIN again."
+    },
+    "how": {
+      "heading": "How ordering works",
+      "text": "When a product reaches its minimum, it goes on its supplier’s order at its max order. You review the order and send it in one tap by email or WhatsApp. Every morning the brief sums up what is at minimum, what is ready and what is on the way."
+    },
+    "business": {
+      "heading": "Your business",
+      "save": "Save changes",
+      "saved": "Saved"
+    },
+    "supplierOrders": {
+      "heading": "Supplier orders"
+    },
+    "alerts": {
+      "heading": "Alerts",
+      "fallbackEmail": "WhatsApp alerts about orders that are not delivered need the WhatsApp Business Platform. Until it is connected, they go by email.",
+      "fallbackPush": "WhatsApp alerts about orders that are not delivered need the WhatsApp Business Platform. Until it is connected, and with no email set, they arrive as push notifications only."
+    },
+    "nightly": {
+      "heading": "Nightly estimate",
+      "label": "Estimate stock overnight",
+      "hint": "Each night, takes one day of use off every product that was not counted the day before."
+    },
+    "notifications": {
+      "heading": "Notifications",
+      "hint": "Push notifications on this device when an order is not delivered.",
+      "enable": "Enable notifications",
+      "enabled": "Notifications are on for this device.",
+      "denied": "Notifications are blocked in the browser. Please allow them in the browser settings.",
+      "unsupported": "This browser does not support push notifications.",
+      "notConfigured": "Push notifications are not set up on the server.",
+      "iosHint": "On iPhone, first add Pantry with Share → Add to Home Screen and open it from there.",
+      "failed": "Notifications could not be enabled."
+    },
+    "pin": {
+      "heading": "Change PIN",
+      "current": "Current PIN",
+      "new": "New PIN (6 digits)",
+      "repeat": "Repeat new PIN",
+      "change": "Change PIN",
+      "changed": "PIN changed. Every other device now needs the new PIN.",
+      "mismatch": "The new PINs do not match.",
+      "invalid": "The new PIN must be 6 digits."
+    }
+  },
+  "errors": {
+    "unknown": "Something went wrong. Please try again.",
+    "locked": "Locked. Please enter the PIN.",
+    "wrong_pin": "Wrong PIN",
+    "too_many_attempts": "Too many attempts. Try again in {minutes, plural, one {# minute} other {# minutes}}.",
+    "validation": "Please check the marked fields.",
+    "bad_json": "The request could not be read.",
+    "not_found": "Not found.",
+    "network": "No connection. Please try again later.",
+    "supplier_has_products": "You can archive a supplier once no products are linked.",
+    "order_not_draft": "This order has already been sent.",
+    "already_on_order": "This product is already on the order.",
+    "invalid_quantity": "Invalid quantity.",
+    "idempotency_key_required": "The request is incomplete. Please send again.",
+    "idempotency_key_reused": "This request was already used for something else.",
+    "nothing_to_send": "There is nothing to send on this order.",
+    "setup_incomplete": "Please finish setup first.",
+    "no_contact_for_channel": "The supplier has no contact for this channel.",
+    "order_not_sent": "This order is not on the way.",
+    "line_not_sent": "This line was not ordered.",
+    "already_received": "This line has already been received.",
+    "not_failed": "This order has not failed.",
+    "bad_signature": "Invalid signature.",
+    "pin_taken": "Choose a different PIN.",
+    "unauthorized": "Please sign in.",
+    "forbidden": "This request was not allowed.",
+    "wrong_credentials": "Wrong username or password.",
+    "account_deactivated": "This account is deactivated. Please contact your provider.",
+    "upload_file_too_large": "The file is too large (2 MB at most).",
+    "upload_unreadable": "The file could not be read. Use a .xlsx or .csv file from the template.",
+    "upload_empty_file": "The file is empty.",
+    "upload_too_many_rows": "The file has too many rows (5000 at most).",
+    "upload_unknown_column": "Unknown column: {column}.",
+    "upload_missing_column": "Missing column: {column}.",
+    "upload_no_update_columns": "The file has no column to update.",
+    "ask_not_configured": "Ask is not set up yet.",
+    "ask_unavailable": "Ask is not available right now. Please try again.",
+    "count_sheet_not_configured": "Photo counting is not set up yet.",
+    "count_sheet_failed": "The photo could not be read. Try again with a clearer photo.",
+    "count_sheet_too_large": "The photo is too large."
+  },
+  "fields": {
+    "required": "Required",
+    "invalid": "Please check",
+    "invalidEmail": "Please enter a valid email address",
+    "invalidPhone": "Please use international format, e.g. +4915112345678",
+    "invalidNumber": "Please enter a valid number",
+    "positiveNumber": "Must be greater than 0",
+    "invalidTime": "Please enter a time, e.g. 06:15",
+    "invalidTimeZone": "Unknown time zone"
+  },
+  "channel": {
+    "email": "Email",
+    "whatsapp": "WhatsApp"
+  },
+  "language": {
+    "de": "German",
+    "en": "English"
+  },
+  "setup": {
+    "progress": "Step {step} of {total}",
+    "step1Title": "Your business",
+    "step2Title": "Your suppliers",
+    "step2Intro": "Choose how orders go to each supplier. You can add more later.",
+    "businessName": "Business name",
+    "language": "Language",
+    "timeZone": "Time zone",
+    "briefTime": "Morning brief time",
+    "howToReach": "How to reach you",
+    "alertEmail": "Email",
+    "whatsapp": "Business WhatsApp number",
+    "whatsappHint": "In international format, e.g. +4915112345678.",
+    "contactPerson": "Contact person",
+    "deliveryAddress": "Delivery address",
+    "continue": "Continue",
+    "start": "Start",
+    "back": "Back",
+    "addSupplier": "Add a supplier",
+    "noSuppliers": "No suppliers yet. You can start without any.",
+    "supplierName": "Name",
+    "supplierContactEmail": "Supplier email",
+    "supplierContactWhatsapp": "Supplier WhatsApp number",
+    "removeSupplier": "Remove supplier",
+    "needBusinessWhatsapp": "To order by WhatsApp we need your business WhatsApp number.",
+    "fixErrors": "Please fill in the marked fields."
+  },
+  "product": {
+    "newTitle": "New product",
+    "editTitle": "Edit product",
+    "name": "Name",
+    "unit": "Unit",
+    "unitHint": "How you count it, e.g. kg, L, pcs.",
+    "supplier": "Supplier",
+    "chooseSupplier": "Choose a supplier",
+    "onHand": "On hand",
+    "dailyUse": "Daily use",
+    "minStock": "Minimum stock",
+    "maxOrder": "Max order",
+    "step": "Step",
+    "threeNumbers": "The three numbers",
+    "threeNumbersHint": "When on hand reaches the minimum, the product goes on the order at its max order.",
+    "duplicateWarning": "This supplier already has a product with this name.",
+    "delete": "Delete product",
+    "deleteConfirm": "Delete this product? It leaves every draft.",
+    "lastCounted": "Last counted: {when}",
+    "neverCounted": "Never counted",
+    "count": "Count",
+    "edit": "Edit",
+    "daysLeft": "Days left",
+    "notFound": "This product does not exist."
+  },
+  "count": {
+    "title": "Count",
+    "previous": "Before: {value}",
+    "entered": "Counted",
+    "save": "Save count",
+    "saved": "Saved",
+    "variance": "Variance: {value}",
+    "noChange": "No variance",
+    "done": "Done",
+    "invalid": "Please enter a quantity"
+  },
+  "orderMessage": {
+    "greeting": "Hi {supplier}, order from {business}{hasDelivery, select, yes { for delivery {delivery}} other {}}:",
+    "line": "• {product}{hasCode, select, yes { {code}} other {}} – {quantity} {unit}",
+    "address": "Deliver to: {address}",
+    "signoff": "Thanks, {contact}",
+    "subject": "Order from {business} – {date}"
+  },
+  "send": {
+    "byEmail": "Send by email",
+    "byWhatsapp": "Send by WhatsApp",
+    "sending": "Sending …",
+    "previewHeading": "Message to {supplier}",
+    "previewLanguage": "Order language: {language}",
+    "to": "To: {recipient}",
+    "via": "Channel: {channel}",
+    "change": "Change",
+    "offline": "Sending needs a connection.",
+    "sentEmail": "Sent. The email is on its way.",
+    "sentWhatsapp": "Opening WhatsApp. Tap send there.",
+    "failed": "Sending failed.",
+    "whatsappHint": "Opens WhatsApp with the message ready.",
+    "sentWhatsappCloud": "Sent. The WhatsApp message is on its way."
+  },
+  "receive": {
+    "title": "Receive delivery",
+    "open": "Receive delivery",
+    "receive": "Receive",
+    "receiveAll": "Receive all",
+    "receiveRemaining": "Receive remaining",
+    "ordered": "Ordered: {value}",
+    "received": "Received: {value}",
+    "difference": "Difference: {value}",
+    "exact": "As ordered",
+    "complete": "Everything received.",
+    "quantityLabel": "Received {product}"
+  },
+  "briefText": {
+    "low": "{count, plural, =0 {Nothing is at minimum.} one {# item is at minimum.} other {# items are at minimum.}}",
+    "ready": "{count, plural, one {# order is ready: {suppliers}.} other {# orders are ready: {suppliers}.}}",
+    "cutoff": "First cutoff: {supplier}, {cutoff}.",
+    "arriving": "{count, plural, one {# delivery is on the way.} other {# deliveries are on the way.}}",
+    "trend": "{product}: usage {direction, select, up {up} other {down}} {percent}%.",
+    "speech": {
+      "nothing": "Nothing to order today.",
+      "atMinimum": "At or below minimum: {products}.",
+      "more": "And {count} more."
+    },
+    "reason": {
+      "empty": "None left, minimum {min} {unit}",
+      "below_min": "{onHand} {unit} left, minimum {min} {unit}",
+      "at_min": "{onHand} {unit} left, right at minimum"
+    },
+    "state": {
+      "on_draft": "On the order",
+      "on_order": "Ordered",
+      "removed": "Taken off the order",
+      "none": "Not ordered"
+    }
+  },
+  "alerts": {
+    "sendFailed": "Order to {supplier} not delivered",
+    "sendFailedBody": "Tap to retry or send another way.",
+    "openOrder": "Open the order: {url}"
+  },
+  "install": {
+    "ios": "Tip: Share → Add to Home Screen turns Pantry into an app with notifications.",
+    "dismiss": "Dismiss"
+  },
+  "outbox": {
+    "pending": "{count, plural, one {# change is} other {# changes are}} waiting for a connection and will be sent automatically.",
+    "paused": "This device is locked. Changes are sent after the PIN.",
+    "unlock": "Enter PIN",
+    "conflicts": "{count, plural, one {# change} other {# changes}} could not be applied:",
+    "conflictUnknown": "Unknown error",
+    "dismiss": "Got it",
+    "savedOffline": "Saved offline. It will be sent once there is a connection."
+  },
+  "failure": {
+    "title": "Not delivered",
+    "text": "The order to {supplier} did not arrive.",
+    "retry": "Retry",
+    "other": "Send another way",
+    "otherEmail": "Send by email",
+    "otherWhatsapp": "Send by WhatsApp",
+    "retried": "Sending again."
+  },
+  "history": {
+    "title": "History",
+    "link": "Order history",
+    "empty": "No received orders yet.",
+    "ordered": "Ordered",
+    "received": "Received",
+    "difference": "Difference",
+    "receivedOn": "Received on {date}",
+    "partial": "Partially received"
+  },
+  "deliveryStatus": {
+    "queued": "On its way to the supplier",
+    "delivered": "Delivered",
+    "failed": "Not delivered",
+    "unknown": "Sent via WhatsApp"
+  },
+  "admin": {
+    "signIn": {
+      "title": "Admin sign-in",
+      "subtitle": "Pantry administration",
+      "username": "Username",
+      "password": "Password",
+      "submit": "Sign in",
+      "failed": "Sign-in failed. Please try again."
+    },
+    "nav": {
+      "label": "Admin navigation",
+      "brand": "Pantry admin",
+      "businesses": "Businesses",
+      "products": "Products",
+      "pins": "PIN & devices",
+      "audit": "Audit log",
+      "signOut": "Sign out",
+      "currentBusiness": "Current business",
+      "theme": "Theme",
+      "theme_light": "Light",
+      "theme_dark": "Dark",
+      "theme_system": "Auto"
+    },
+    "businesses": {
+      "title": "Businesses",
+      "new": "New business",
+      "empty": "No businesses yet.",
+      "unnamed": "Unnamed business",
+      "counts": "{products, plural, one {# product} other {# products}} · {suppliers, plural, one {# supplier} other {# suppliers}}",
+      "deactivated": "Deactivated",
+      "notSetUp": "Not set up",
+      "form": {
+        "create": "Create business",
+        "save": "Save changes",
+        "saved": "Saved",
+        "failed": "Please check the marked fields.",
+        "pin": "PIN (6 digits)",
+        "pinHint": "Leave empty to generate a random PIN. It is shown once.",
+        "pinOnce": "Give the customer this PIN now. You can look it up again under PIN & devices.",
+        "done": "Done"
+      },
+      "pin": {
+        "heading": "Customer PIN",
+        "hasPin": "This business has a PIN. It stays valid until it is changed.",
+        "noPin": "This business has no PIN yet.",
+        "new": "New PIN (6 digits)",
+        "set": "Set PIN",
+        "generate": "Generate PIN",
+        "changed": "PIN changed.",
+        "shownOnce": "New PIN, shown once:",
+        "locksDevices": "Changing the PIN locks every device of this business until it enters the new PIN."
+      },
+      "status": {
+        "heading": "Account status",
+        "active": "This business is active.",
+        "inactive": "This business is deactivated. Its devices are locked and it receives no reminders or alerts.",
+        "deactivate": "Deactivate",
+        "reactivate": "Reactivate",
+        "confirmDeactivate": "Deactivate this business? Its devices are locked at once. Data and PIN are kept."
+      },
+      "delete": {
+        "heading": "Delete business",
+        "warning": "This permanently deletes the business and all its data: products, stock, suppliers, orders, devices and push subscriptions. It cannot be undone. Its PIN becomes available again.",
+        "confirmLabel": "Type the business name to confirm",
+        "delete": "Delete permanently",
+        "mismatch": "The name does not match."
+      },
+      "active": "Active"
+    },
+    "products": {
+      "title": "Product upload",
+      "intro": "Load or update a customer's product catalogue from an Excel or CSV file. Every upload targets one business.",
+      "noBusinesses": "Create a business first.",
+      "business": "Business",
+      "kind": "What to upload",
+      "kindCreate": "New products",
+      "kindUpdate": "Update products",
+      "createHelp": "Creates new products. Required: Product ID, Product name, Opening stock. Optional: Minimum stock, Daily usage, Maximum order.",
+      "updateHelp": "Updates existing products by Product ID. Only the columns in the file change, and an empty cell leaves the value as it is.",
+      "download": {
+        "create": "Template: new products",
+        "update": "Template: update products"
+      },
+      "file": "File (.xlsx or .csv, 2 MB at most)",
+      "check": "Check file",
+      "preview": "Preview",
+      "toCreate": "{count, plural, one {# product to create} other {# products to create}}",
+      "toUpdate": "{count, plural, one {# product to update} other {# products to update}}",
+      "rejected": "{count, plural, one {# row rejected} other {# rows rejected}}",
+      "validOnly": "Import the valid rows only",
+      "nothingImported": "Nothing is imported while any row has an error.",
+      "import": "Import",
+      "result": "Import result",
+      "resultLine": "Created {created}, updated {updated}, rejected {rejected}.",
+      "failed": "The file could not be processed.",
+      "row": "Row",
+      "column": "Column",
+      "reason": "Problem",
+      "errors": {
+        "required": "A value is required.",
+        "duplicate_in_file": "This Product ID appears more than once in the file.",
+        "already_exists": "A product with this ID already exists.",
+        "unknown_product": "No product with this ID exists.",
+        "invalid_number": "Not a valid non-negative number.",
+        "max_below_min": "Maximum order is below minimum stock."
+      }
+    },
+    "state": {
+      "errorTitle": "Something went wrong",
+      "errorText": "This screen could not be loaded. Try again.",
+      "retry": "Try again",
+      "noAudit": "No actions recorded yet.",
+      "noPins": "No businesses yet."
+    },
+    "audit": {
+      "title": "Audit log",
+      "time": "Time",
+      "admin": "Admin",
+      "business": "Business",
+      "action": "Action"
+    },
+    "pins": {
+      "title": "PIN & devices",
+      "intro": "PIN state and unlocked devices per business. The current PIN is shown so you can give it to a customer who forgot it. A PIN set before this feature existed cannot be shown: set a new one.",
+      "business": "Business",
+      "pin": "PIN",
+      "devices": "Unlocked devices",
+      "set": "Set",
+      "none": "No PIN",
+      "notKept": "Not available. Set a new PIN to see it here.",
+      "changedAt": "Changed {date}",
+      "locked": "Locked",
+      "manage": "Manage"
+    }
+  },
+  "notSetUp": {
+    "title": "Not set up yet",
+    "text": "Your account is not ready yet. Please contact your provider."
+  },
+  "ask": {
+    "title": "Ask",
+    "kicker": "Answers from your own numbers",
+    "intro": "Ask about stock, usage, orders or suppliers. You get the number first and the working underneath. You can also tell me a new count, and you confirm it before anything is saved.",
+    "suggestions": {
+      "low": "Which products are at their minimum?",
+      "item": "How much butter do we have?",
+      "update": "Set the butter count to 14"
+    },
+    "placeholder": "Ask about stock or orders",
+    "send": "Ask",
+    "mic": "Talk",
+    "micStop": "Stop talking",
+    "working": "Working",
+    "connecting": "Connecting…",
+    "listening": "Listening… ask anything",
+    "answering": "Answering…",
+    "offline": "No connection. Ask needs the internet.",
+    "proposalTitle": "Change stock?",
+    "confirm": "Confirm",
+    "dismiss": "Not now",
+    "state": {
+      "applied": "Saved as a count.",
+      "dismissed": "Not saved.",
+      "failed": "Could not save. Please try again."
+    },
+    "problem": {
+      "notConfigured": "Ask is not set up yet. Your administrator needs to connect it.",
+      "unavailable": "Ask is not available right now. Please try again.",
+      "micDenied": "The microphone is blocked. Allow it in your browser, or type your question.",
+      "error": "The conversation was interrupted. Please try again."
+    },
+    "change": "{before} {unit} → {after} {unit}"
+  },
+  "scan": {
+    "title": "Count from photo",
+    "intro": "Photograph your handwritten count sheet. The app reads each line and proposes counts. Nothing is saved until you confirm.",
+    "privacy": "The photo is sent to a text-recognition service and an AI model to read it. It is not stored.",
+    "choose": "Take or choose a photo",
+    "reading": "Reading the sheet …",
+    "reviewHint": "Check each line. Ticked lines are saved when you confirm. Lines that need checking are not ticked until you tick them.",
+    "include": "Save the count for: {text}",
+    "product": "Product",
+    "quantity": "Counted quantity",
+    "before": "Before: {value}",
+    "noChange": "No variance",
+    "variance": "Variance: {value}",
+    "status": {
+      "matched": "Matched",
+      "needs-checking": "Needs checking",
+      "unmatched": "No match",
+      "struck-out": "Crossed out",
+      "duplicate": "Repeated line"
+    },
+    "reason": {
+      "no-quantity": "No quantity on this line. Enter it to save.",
+      "bad-quantity": "The quantity could not be read. Enter it to save.",
+      "unit-mismatch": "The sheet says “{unit}”, which does not fit this product’s unit.",
+      "zero-from-letter": "Read as 0. Please confirm this is a zero.",
+      "conflicting-counts": "The sheet counts this product twice with different numbers."
+    },
+    "outcome": {
+      "saved": "Saved",
+      "queued": "Saved offline",
+      "failed": "Failed"
+    },
+    "confirm": "{count, plural, =0 {Save counts} one {Save # count} other {Save # counts}}",
+    "saving": "Saving …",
+    "done": "Done"
+  }
+}

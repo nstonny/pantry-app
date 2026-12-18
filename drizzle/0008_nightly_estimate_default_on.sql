@@ -1,0 +1,1 @@
+ALTER TABLE "business" ALTER COLUMN "nightly_estimate" SET DEFAULT true;

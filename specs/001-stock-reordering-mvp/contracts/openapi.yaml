@@ -1,0 +1,339 @@
+openapi: 3.1.0
+info:
+  title: Pantry API
+  version: 0.1.0
+  description: >
+    REST API for spec 001 (plus the Ask and count-sheet routes added later, marked below). There are no user accounts: one installation serves one business,
+    protected by one PIN. Every endpoint needs the `pantry_device` cookie set by `POST /unlock`,
+    except `/unlock`, `/i18n/{locale}` and the webhooks (verified by provider signature); without
+    it the API returns 401 with code `locked`.
+    Errors use {error: {code, message, fields?}} where `code` is a stable
+    machine key and `message` is rendered in the business locale. Quantities and other decimals are
+    always strings with a decimal point ("1.5") regardless of locale; the UI formats them for display.
+    The locale for every request is the business `locale` (default `de`). `Accept-Language` is
+    ignored. Order messages and email subjects are rendered and formatted in the supplier's
+    `language`.
+servers:
+  - url: /api
+paths:
+  /products:
+    get:
+      summary: List products with computed low, days_left and on_order
+      parameters:
+        - { name: filter, in: query, schema: { enum: [all, at_minimum, above] } }
+      responses:
+        '200': { description: OK, content: { application/json: { schema: { type: array, items: { $ref: '#/components/schemas/Product' } } } } }
+    post:
+      summary: Create product (runs auto-add rule)
+      requestBody: { content: { application/json: { schema: { $ref: '#/components/schemas/ProductInput' } } } }
+      responses:
+        '201': { description: Created, content: { application/json: { schema: { $ref: '#/components/schemas/Product' } } } }
+        '422': { description: Validation error }
+  /products/{id}:
+    patch:
+      summary: Edit any field incl. the three numbers or supplier (runs rules 2 and 11)
+      requestBody: { content: { application/json: { schema: { $ref: '#/components/schemas/ProductInput' } } } }
+      responses: { '200': { description: OK } }
+    delete:
+      summary: Soft delete; leaves every draft
+      responses: { '204': { description: Deleted } }
+  /products/{id}/counts:
+    post:
+      summary: Save a count
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [quantity]
+              properties:
+                quantity: { type: string, description: decimal ≥ 0 }
+                counted_at: { type: string, format: date-time }
+                client_mutation_id: { type: string, format: uuid }
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  product: { $ref: '#/components/schemas/Product' }
+                  variance: { type: string }
+  /products/{id}/usage:
+    get:
+      summary: Derived daily usage for the last 14 days (Item chart)
+      responses: { '200': { description: OK } }
+  /suppliers:
+    get: { summary: List suppliers with product count and order_ready, responses: { '200': { description: OK } } }
+    post:
+      summary: Create supplier; contact required for channel
+      requestBody: { content: { application/json: { schema: { $ref: '#/components/schemas/SupplierInput' } } } }
+      responses: { '201': { description: Created }, '422': { description: Validation error } }
+  /suppliers/{id}:
+    patch: { summary: Edit supplier, responses: { '200': { description: OK } } }
+  /suppliers/{id}/archive:
+    post: { summary: Archive when no products linked, responses: { '200': { description: OK }, '409': { description: Products still linked } } }
+  /suppliers/{id}/history:
+    get: { summary: Received orders with ordered vs received per line, responses: { '200': { description: OK } } }
+  /orders:
+    get:
+      summary: List orders (drafts with no lines hidden)
+      parameters:
+        - { name: status, in: query, schema: { enum: [draft, sent, partially_received, received] } }
+      responses: { '200': { description: OK } }
+  /orders/{id}:
+    get:
+      summary: Order detail with lines and message preview
+      responses: { '200': { description: OK, content: { application/json: { schema: { $ref: '#/components/schemas/Order' } } } } }
+  /orders/{id}/lines:
+    post:
+      summary: Manual add (same supplier only; default qty = max_order)
+      requestBody:
+        content:
+          application/json:
+            schema: { type: object, required: [product_id], properties: { product_id: { type: string }, quantity: { type: string } } }
+      responses: { '201': { description: Created }, '409': { description: Order not draft } }
+  /orders/{id}/lines/{lineId}:
+    patch:
+      summary: Change quantity or remove
+      requestBody:
+        content:
+          application/json:
+            schema: { oneOf: [ { type: object, properties: { quantity: { type: string } } }, { type: object, properties: { removed: { type: boolean } } } ] }
+      responses: { '200': { description: OK }, '409': { description: Order not draft } }
+  /orders/{id}/send:
+    post:
+      summary: Send through the supplier's channel
+      parameters:
+        - { name: Idempotency-Key, in: header, required: true, schema: { type: string } }
+        - { name: channel_override, in: query, schema: { enum: [email, whatsapp] }, description: Send another way }
+      responses:
+        '200':
+          description: Sent. For whatsapp_link, includes `open_url` for the client.
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  order: { $ref: '#/components/schemas/Order' }
+                  open_url: { type: string }
+        '409': { description: 'Not a draft, nothing to send, or setup not complete' }
+  /orders/{id}/send/retry:
+    post: { summary: Retry a failed send attempt, responses: { '202': { description: Queued } } }
+  /orders/{id}/lines/{lineId}/receive:
+    post:
+      summary: Receive one line
+      requestBody: { content: { application/json: { schema: { type: object, required: [received_qty], properties: { received_qty: { type: string } } } } } }
+      responses: { '200': { description: OK }, '409': { description: Already received } }
+  /orders/{id}/receive:
+    post:
+      summary: Receive all remaining lines (optional per-line quantities)
+      responses: { '200': { description: OK } }
+  /brief/today:
+    get: { summary: In-app morning brief. Summary text and the lists with reasons, plus nothing_to_order=true when nothing is at minimum and no order is ready (UI shows 'Nothing to order today.'), all rendered from stored facts in the current business locale, responses: { '200': { description: OK } } }
+  /settings:
+    get: { summary: Business settings incl. locale, responses: { '200': { description: OK, content: { application/json: { schema: { $ref: '#/components/schemas/Settings' } } } } } }
+    patch:
+      summary: Update any setup field, alert settings, nightly estimate or locale (validated like setup)
+      requestBody: { content: { application/json: { schema: { $ref: '#/components/schemas/Settings' } } } }
+      responses: { '200': { description: OK } }
+  /setup/complete:
+    post:
+      summary: Validate the setup fields (FR-001) and mark setup complete; also used when setup is run again
+      requestBody: { content: { application/json: { schema: { $ref: '#/components/schemas/Settings' } } } }
+      responses:
+        '200': { description: 'Setup complete', content: { application/json: { schema: { $ref: '#/components/schemas/Settings' } } } }
+        '422': { description: 'Missing or invalid fields (`fields` lists each with code `required` or `invalid`)' }
+  /unlock:
+    post:
+      summary: Enter the installation PIN; on success sets the httpOnly `pantry_device` cookie (30 days)
+      security: []
+      requestBody:
+        content:
+          application/json:
+            schema: { type: object, required: [pin], properties: { pin: { type: string, pattern: '^[0-9]{4,8}$' } } }
+      responses:
+        '204': { description: 'Unlocked; cookie set' }
+        '401': { description: 'Wrong PIN (code `wrong_pin`, `attempts_left`)' }
+        '429': { description: 'Too many attempts (code `too_many_attempts`, `retry_after` seconds)' }
+  /lock:
+    post: { summary: Lock this device (deletes its unlock and clears the cookie), responses: { '204': { description: Locked } } }
+  /settings/pin:
+    put:
+      summary: Change the PIN; locks every other device
+      requestBody:
+        content:
+          application/json:
+            schema: { type: object, required: [current_pin, new_pin], properties: { current_pin: { type: string }, new_pin: { type: string, pattern: '^[0-9]{4,8}$' } } }
+      responses:
+        '204': { description: Changed }
+        '401': { description: Current PIN wrong (counts toward the lockout) }
+        '422': { description: New PIN not 4–8 digits }
+  /count-sheets/parse:
+    post:
+      summary: Read a photographed handwritten count sheet (added after spec 001, see docs/count-sheet-ocr.md)
+      description: >
+        Never writes. Returns one line per sheet row with a status for the owner to review; each
+        line the owner keeps is saved afterwards with `POST /products/{id}/counts`, reusing the
+        line's `client_mutation_id`. The photo is processed (OCR, then a model match against this
+        business's products) and not stored.
+      requestBody:
+        required: true
+        content:
+          multipart/form-data:
+            schema:
+              type: object
+              required: [photo]
+              properties:
+                photo: { type: string, format: binary, description: 'An image, at most 8 MB' }
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  lines:
+                    type: array
+                    items:
+                      type: object
+                      properties:
+                        row: { type: integer }
+                        text: { type: string, description: The row as read from the sheet }
+                        status: { enum: [matched, needs-checking, unmatched, struck-out, duplicate] }
+                        reasons:
+                          type: array
+                          items: { enum: [no-quantity, bad-quantity, unit-mismatch, zero-from-letter, conflicting-counts] }
+                        product_id: { type: [string, 'null'] }
+                        quantity: { type: [string, 'null'], description: decimal with a point }
+                        unit_written: { type: [string, 'null'] }
+                        client_mutation_id: { type: string, format: uuid }
+                  products:
+                    type: array
+                    description: Every product of this business, so a wrong match can be fixed
+                    items:
+                      type: object
+                      properties:
+                        id: { type: string }
+                        name: { type: string }
+                        unit: { type: string }
+                        on_hand: { type: string }
+        '413': { description: Photo over 8 MB (`count_sheet_too_large`) }
+        '422': { description: Photo missing or not an image (`fields.photo` is `required` or `invalid`) }
+        '502': { description: Reading or matching failed (`count_sheet_failed`) }
+        '503': { description: Google Vision or OpenAI key not set (`count_sheet_not_configured`) }
+  /ask/session:
+    post:
+      summary: Start an Ask conversation (added after spec 001, see docs/ask-agent.md)
+      description: >
+        Swaps the server-side ElevenLabs key for a short-lived signed URL so the key never reaches
+        the browser. The agent only proposes changes; a count is saved only after the owner confirms.
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  signed_url: { type: string }
+                  variables:
+                    type: object
+                    properties:
+                      business_name: { type: string }
+                      language: { enum: [de, en] }
+        '502': { description: ElevenLabs unavailable (`ask_unavailable`) }
+        '503': { description: Not configured (`ask_not_configured`) }
+  /i18n/{locale}:
+    get:
+      summary: Translation catalogue for the client, service worker and PIN screen (cacheable, versioned)
+      security: []
+      parameters:
+        - { name: locale, in: path, required: true, schema: { enum: [de, en] } }
+      responses: { '200': { description: OK, content: { application/json: { schema: { type: object, additionalProperties: true } } } } }
+  /push/subscriptions:
+    post: { summary: Register a Web Push subscription, responses: { '201': { description: Created } } }
+  /webhooks/email:
+    post: { summary: Provider delivery/bounce events (signed), security: [], responses: { '204': { description: OK } } }
+  /webhooks/whatsapp:
+    get: { summary: Meta verification challenge, security: [], responses: { '200': { description: OK } } }
+    post: { summary: Message status updates (signed), security: [], responses: { '204': { description: OK } } }
+components:
+  securitySchemes:
+    device:
+      type: apiKey
+      in: cookie
+      name: pantry_device
+  schemas:
+    ProductInput:
+      type: object
+      properties:
+        name: { type: string }
+        unit: { type: string }
+        supplier_id: { type: string }
+        on_hand: { type: string }
+        daily_use: { type: string }
+        min_stock: { type: string }
+        max_order: { type: string }
+        step: { type: string }
+    Product:
+      allOf:
+        - $ref: '#/components/schemas/ProductInput'
+        - type: object
+          properties:
+            id: { type: string }
+            low: { type: boolean }
+            days_left: { type: string }
+            on_order: { type: boolean }
+            last_counted_at: { type: [string, 'null'], format: date-time }
+    Settings:
+      type: object
+      properties:
+        locale: { enum: [de, en], default: de }
+        brief_time: { type: string, example: '06:15' }
+        time_zone: { type: string, example: Europe/Berlin }
+        nightly_estimate: { type: boolean }
+        business_name: { type: string }
+        alert_channel: { enum: [email, whatsapp], default: email }
+        alert_email: { type: [string, 'null'], format: email }
+        whatsapp: { type: [string, 'null'], description: 'Business WhatsApp number, E.164' }
+        contact_person: { type: string }
+        delivery_address: { type: string }
+        setup_completed: { type: boolean, readOnly: true }
+        alert_fallback: { type: [string, 'null'], readOnly: true, description: 'Set when WhatsApp send-failure alerts fall back to email or push' }
+    SupplierInput:
+      type: object
+      required: [name, channel]
+      properties:
+        name: { type: string }
+        lead_days: { type: integer, minimum: 0, nullable: true }
+        cutoff: { type: string }
+        usual_delivery: { type: string }
+        channel: { enum: [whatsapp, email] }
+        language: { enum: [de, en], default: de, description: Order message language }
+        whatsapp: { type: string, description: E.164 }
+        email: { type: string, format: email }
+    Order:
+      type: object
+      properties:
+        id: { type: string }
+        supplier_id: { type: string }
+        status: { enum: [draft, sent, partially_received, received] }
+        message_preview: { type: string, description: Rendered in the supplier's order language, with numbers formatted for that language }
+        message_locale: { enum: [de, en] }
+        delivery_status: { enum: [queued, delivered, failed, unknown, null] }
+        lines:
+          type: array
+          items:
+            type: object
+            properties:
+              id: { type: string }
+              product_id: { type: string }
+              source: { enum: [auto, manual] }
+              quantity: { type: string }
+              removed: { type: boolean }
+              received_qty: { type: [string, 'null'] }
+security:
+  - device: []

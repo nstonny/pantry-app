@@ -1,0 +1,228 @@
+{
+  "en/clean.png": {
+    "language": "en",
+    "lines": [
+      {
+        "names": ["Tomatoes"],
+        "quantity": "12",
+        "unit": "kg"
+      },
+      {
+        "names": ["Flour"],
+        "quantity": "3.5",
+        "unit": "kg"
+      },
+      {
+        "names": ["Olive oil"],
+        "quantity": "2",
+        "unit": "bottles"
+      },
+      {
+        "names": ["Onions"],
+        "quantity": "8",
+        "unit": "kg"
+      },
+      {
+        "names": ["Rice"],
+        "quantity": "4.5",
+        "unit": "kg"
+      },
+      {
+        "names": ["Eggs"],
+        "quantity": "2",
+        "unit": "trays"
+      },
+      {
+        "names": ["Butter"],
+        "quantity": "2",
+        "unit": "packs"
+      },
+      {
+        "names": ["Milk"],
+        "quantity": "6",
+        "unit": "L"
+      }
+    ]
+  },
+  "de/clean.png": {
+    "language": "de",
+    "lines": [
+      {
+        "names": ["Tomaten"],
+        "quantity": "12",
+        "unit": "kg"
+      },
+      {
+        "names": ["Mehl"],
+        "quantity": "3.5",
+        "unit": "kg"
+      },
+      {
+        "names": ["Olivenöl"],
+        "quantity": "2",
+        "unit": "Flaschen"
+      },
+      {
+        "names": ["Zwiebeln"],
+        "quantity": "8",
+        "unit": "kg"
+      },
+      {
+        "names": ["Reis"],
+        "quantity": "4.5",
+        "unit": "kg"
+      },
+      {
+        "names": ["Eier"],
+        "quantity": "2",
+        "unit": "Trays"
+      },
+      {
+        "names": ["Butter"],
+        "quantity": "2",
+        "unit": "Packungen"
+      },
+      {
+        "names": ["Milch"],
+        "quantity": "6",
+        "unit": "L"
+      }
+    ]
+  },
+  "en/quantity-first.png": {
+    "language": "en",
+    "lines": [
+      {
+        "names": ["Tomatoes"],
+        "quantity": "12",
+        "unit": "kg"
+      },
+      {
+        "names": ["Flour"],
+        "quantity": "3.5",
+        "unit": "kg"
+      },
+      {
+        "names": ["Olive oil"],
+        "quantity": "2",
+        "unit": "bottles"
+      },
+      {
+        "names": ["Onions"],
+        "quantity": "8",
+        "unit": "kg"
+      },
+      {
+        "names": ["Rice"],
+        "quantity": "4.5",
+        "unit": "kg"
+      },
+      {
+        "names": ["Eggs"],
+        "quantity": "2",
+        "unit": "trays"
+      },
+      {
+        "names": ["Butter"],
+        "quantity": "0",
+        "unit": "packs"
+      },
+      {
+        "names": ["Milk"],
+        "quantity": "6",
+        "unit": "L"
+      }
+    ]
+  },
+  "de/crossed-out.png": {
+    "language": "de",
+    "lines": [
+      {
+        "names": ["Tomaten"],
+        "quantity": "12",
+        "unit": "kg"
+      },
+      {
+        "names": ["Mehl"],
+        "quantity": "3.5",
+        "unit": "kg"
+      },
+      {
+        "names": ["Olivenöl"],
+        "quantity": "2",
+        "unit": "Flaschen"
+      },
+      {
+        "names": ["Zwiebeln"],
+        "quantity": "8",
+        "unit": "kg"
+      },
+      {
+        "names": ["Reis"],
+        "quantity": "5",
+        "unit": "kg",
+        "struckOut": ["4,5"]
+      },
+      {
+        "names": ["Eier"],
+        "quantity": "2",
+        "unit": "Trays"
+      },
+      {
+        "names": ["Butter"],
+        "quantity": "2",
+        "unit": "Packungen"
+      },
+      {
+        "names": ["Milch"],
+        "quantity": "6",
+        "unit": "L"
+      }
+    ]
+  },
+  "en/messy.png": {
+    "language": "en",
+    "lines": [
+      {
+        "names": ["Tomatoes", "Tomatos"],
+        "quantity": "12",
+        "unit": "kg"
+      },
+      {
+        "names": ["Flour"],
+        "quantity": "3.5",
+        "unit": "kg"
+      },
+      {
+        "names": ["Zwiebeln"],
+        "quantity": "8",
+        "unit": "kg"
+      },
+      {
+        "names": ["Onions"],
+        "quantity": "8",
+        "unit": "kg"
+      },
+      {
+        "names": ["Rice"],
+        "quantity": null,
+        "unit": null
+      },
+      {
+        "names": ["Flippy"],
+        "quantity": "2",
+        "unit": null
+      },
+      {
+        "names": ["Butter"],
+        "quantity": "2",
+        "unit": "packs"
+      },
+      {
+        "names": ["Milk"],
+        "quantity": "6",
+        "unit": "L"
+      }
+    ]
+  }
+}

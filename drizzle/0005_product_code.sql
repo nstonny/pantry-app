@@ -1,0 +1,2 @@
+ALTER TABLE "product" ADD COLUMN "code" text;--> statement-breakpoint
+CREATE UNIQUE INDEX "product_business_code" ON "product" USING btree ("business_id","code") WHERE "product"."code" is not null and "product"."deleted_at" is null;

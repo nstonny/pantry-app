@@ -1,0 +1,1 @@
+ALTER TABLE "business" ADD COLUMN "pin_enc" "bytea";

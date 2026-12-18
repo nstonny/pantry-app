@@ -1,0 +1,655 @@
+{
+  "app": {
+    "name": "Pantry",
+    "shortName": "Pantry",
+    "description": "Bestand zählen, Mindestmengen im Blick behalten und Nachbestellungen mit einem Tipp senden."
+  },
+  "common": {
+    "save": "Speichern",
+    "cancel": "Abbrechen",
+    "back": "Zurück",
+    "continue": "Weiter",
+    "delete": "Löschen",
+    "edit": "Bearbeiten",
+    "add": "Hinzufügen",
+    "loading": "Wird geladen …",
+    "required": "Pflichtfeld",
+    "optional": "Optional",
+    "offline": "Keine Verbindung",
+    "oneMore": "Eins mehr",
+    "search": "Suchen",
+    "searchPlaceholder": "Nach Name oder Nummer suchen",
+    "clearSearch": "Suche löschen",
+    "noMatches": "Keine Produkte passen zu Ihrer Suche.",
+    "oneFewer": "Eins weniger",
+    "stepperLabel": "{label}: {value}",
+    "yes": "Ja",
+    "no": "Nein",
+    "remove": "Entfernen",
+    "saving": "Wird gespeichert …",
+    "close": "Schließen",
+    "quantity": "{value} {unit}"
+  },
+  "nav": {
+    "label": "Hauptnavigation",
+    "brief": "Bericht",
+    "stock": "Bestand",
+    "orders": "Bestellungen",
+    "suppliers": "Lieferanten",
+    "settings": "Einstellungen",
+    "ask": "Fragen"
+  },
+  "keypad": {
+    "label": "Ziffernblock",
+    "decimal": "Dezimaltrennzeichen",
+    "backspace": "Letzte Ziffer löschen"
+  },
+  "unlock": {
+    "title": "PIN eingeben",
+    "subtitle": "Diese Pantry ist gesperrt.",
+    "pinLabel": "PIN",
+    "digitsEntered": "{count, plural, =0 {Keine Ziffer eingegeben} one {# Ziffer eingegeben} other {# Ziffern eingegeben}}",
+    "submit": "Entsperren",
+    "wrongPin": "Falsche PIN",
+    "attemptsLeft": "{count, plural, one {Noch # Versuch} other {Noch # Versuche}}",
+    "tooManyAttempts": "Zu viele Versuche. Bitte in {minutes, plural, one {# Minute} other {# Minuten}} erneut versuchen.",
+    "forgot": "PIN vergessen? Sie wird auf dem Server zurückgesetzt, auf dem Pantry installiert ist."
+  },
+  "brief": {
+    "title": "Bericht",
+    "emptyTitle": "Willkommen bei Pantry",
+    "emptyText": "Legen Sie Ihre Lieferanten und Produkte an. Danach zeigt der Bericht jeden Morgen, was nachbestellt werden muss.",
+    "addSupplier": "Lieferant hinzufügen",
+    "addProduct": "Produkt hinzufügen",
+    "atMinimum": "Am oder unter Minimum",
+    "seeAll": "Alle anzeigen ({count})",
+    "showLess": "Weniger anzeigen",
+    "readyToSend": "Bereit zum Senden",
+    "onTheWay": "Unterwegs",
+    "nothingLow": "Nichts ist am Minimum.",
+    "nothingReady": "Keine Bestellung wartet.",
+    "nothingOnTheWay": "Nichts ist unterwegs.",
+    "review": "Prüfen",
+    "nothingToOrder": "Heute ist nichts zu bestellen.",
+    "pending": "Der Bericht für heute kommt um {time}. Bis dahin sehen Sie den aktuellen Stand.",
+    "dateHeading": "{date}",
+    "stats": { "low": "Am Minimum", "ready": "Bereit zum Senden", "arriving": "Unterwegs" },
+    "listen": "Vorlesen",
+    "stopListening": "Vorlesen beenden",
+    "firstCutoff": "Erster Bestellschluss",
+    "usage": "Verbrauch {direction, select, up {gestiegen} other {gesunken}} um {percent} %"
+  },
+  "stock": {
+    "title": "Bestand",
+    "add": "Produkt hinzufügen",
+    "empty": "Noch keine Produkte.",
+    "emptyAction": "Erstes Produkt hinzufügen",
+    "needSupplierFirst": "Legen Sie zuerst einen Lieferanten an, dann die Produkte.",
+    "filters": {
+      "label": "Filter",
+      "all": "Alle",
+      "at_minimum": "Am Minimum",
+      "above": "Darüber"
+    },
+    "onOrder": "Bestellt",
+    "low": "Am Minimum",
+    "daysLeft": "{count, plural, one {{days} Tag} other {{days} Tage}}",
+    "minShort": "Min. {min}",
+    "noneInFilter": "Keine Produkte in diesem Filter.",
+    "scan": "Zählen per Foto"
+  },
+  "orders": {
+    "title": "Bestellungen",
+    "empty": "Nichts zu bestellen. Sobald ein Produkt den Mindestbestand erreicht, landet es hier auf der Bestellung seines Lieferanten.",
+    "ready": "Bereit zum Senden",
+    "onTheWay": "Unterwegs",
+    "received": "Erhalten",
+    "lineCount": "{count, plural, =0 {Keine Positionen} one {# Position} other {# Positionen}}",
+    "reviewTitle": "Bestellung prüfen",
+    "addFromSupplier": "Vom Lieferanten hinzufügen",
+    "addHint": "Kommt mit der max. Bestellmenge auf die Bestellung.",
+    "noAddable": "Alle Produkte dieses Lieferanten sind schon auf der Bestellung.",
+    "removeLine": "{product} entfernen",
+    "restore": "Zurückholen",
+    "removedHeading": "Entfernt",
+    "auto": "Automatisch",
+    "manual": "Von Hand",
+    "quantityLabel": "Menge {product}",
+    "notDraft": "Diese Bestellung wurde schon gesendet und kann nicht mehr geändert werden.",
+    "status": {
+      "draft": "Entwurf",
+      "sent": "Gesendet",
+      "partially_received": "Teilweise erhalten",
+      "received": "Erhalten"
+    },
+    "sentOn": "Gesendet am {when}",
+    "noLines": "Keine Positionen. Fügen Sie Produkte dieses Lieferanten hinzu.",
+    "notFound": "Diese Bestellung gibt es nicht."
+  },
+  "suppliers": {
+    "title": "Lieferanten",
+    "add": "Lieferant hinzufügen",
+    "newTitle": "Neuer Lieferant",
+    "editTitle": "Lieferant bearbeiten",
+    "empty": "Noch keine Lieferanten.",
+    "emptyAction": "Ersten Lieferanten hinzufügen",
+    "productCount": "{count, plural, =0 {Keine Produkte} one {# Produkt} other {# Produkte}}",
+    "orderReady": "Bestellung bereit",
+    "name": "Name",
+    "leadDays": "Lieferzeit in Tagen",
+    "cutoff": "Bestellschluss",
+    "cutoffHint": "Wie mit dem Lieferanten vereinbart, z. B. 15 Uhr.",
+    "usualDelivery": "Übliche Lieferung",
+    "usualDeliveryHint": "Steht in der Bestellung, z. B. Nächster Tag, 7 Uhr.",
+    "channel": "Bestellweg",
+    "orderLanguage": "Bestellsprache",
+    "orderLanguageHint": "Sprache der Bestellnachricht an diesen Lieferanten.",
+    "whatsapp": "WhatsApp-Nummer",
+    "email": "E-Mail",
+    "businessWhatsapp": "WhatsApp-Nummer Ihres Betriebs",
+    "contact": "Kontakt",
+    "leadTime": "{days, plural, =0 {Lieferung am selben Tag} one {# Tag Lieferzeit} other {# Tage Lieferzeit}}",
+    "products": "Produkte",
+    "noProducts": "Diesem Lieferanten sind noch keine Produkte zugeordnet.",
+    "addProduct": "Produkt hinzufügen",
+    "archive": "Archivieren",
+    "archiveBlocked": "Archivieren geht erst, wenn keine Produkte mehr zugeordnet sind.",
+    "notFound": "Diesen Lieferanten gibt es nicht."
+  },
+  "settings": {
+    "title": "Einstellungen",
+    "language": {
+      "heading": "Sprache",
+      "description": "Gilt für alle Geräte dieses Betriebs.",
+      "de": "Deutsch",
+      "en": "English",
+      "saved": "Sprache gespeichert"
+    },
+    "readAloud": {
+      "heading": "Vorlesen",
+      "hint": "Gilt nur für dieses Gerät.",
+      "label": "Bericht beim Öffnen vorlesen"
+    },
+    "device": {
+      "heading": "Dieses Gerät",
+      "lock": "Sperren",
+      "lockHint": "Danach wird auf diesem Gerät wieder die PIN verlangt."
+    },
+    "how": {
+      "heading": "So funktioniert Bestellen",
+      "text": "Fällt ein Produkt auf seinen Mindestbestand, kommt es mit der max. Bestellmenge auf die Bestellung seines Lieferanten. Sie prüfen die Bestellung und senden sie mit einem Tipp per E-Mail oder WhatsApp. Jeden Morgen fasst der Bericht zusammen, was am Minimum ist, was bereitliegt und was unterwegs ist."
+    },
+    "business": {
+      "heading": "Ihr Betrieb",
+      "save": "Änderungen speichern",
+      "saved": "Gespeichert"
+    },
+    "supplierOrders": {
+      "heading": "Lieferantenbestellungen"
+    },
+    "alerts": {
+      "heading": "Hinweise",
+      "fallbackEmail": "WhatsApp-Hinweise zu nicht zugestellten Bestellungen brauchen die WhatsApp Business Platform. Bis sie verbunden ist, kommen sie per E-Mail.",
+      "fallbackPush": "WhatsApp-Hinweise zu nicht zugestellten Bestellungen brauchen die WhatsApp Business Platform. Bis sie verbunden ist und ohne E-Mail-Adresse kommen sie nur als Push-Mitteilung."
+    },
+    "nightly": {
+      "heading": "Nächtliche Schätzung",
+      "label": "Bestand nachts schätzen",
+      "hint": "Zieht nachts für jedes Produkt, das am Vortag nicht gezählt wurde, einen Tagesverbrauch ab."
+    },
+    "notifications": {
+      "heading": "Mitteilungen",
+      "hint": "Push-Mitteilungen auf diesem Gerät, wenn eine Bestellung nicht ankommt.",
+      "enable": "Mitteilungen aktivieren",
+      "enabled": "Mitteilungen sind auf diesem Gerät aktiv.",
+      "denied": "Mitteilungen sind im Browser blockiert. Bitte in den Browser-Einstellungen erlauben.",
+      "unsupported": "Dieser Browser unterstützt keine Push-Mitteilungen.",
+      "notConfigured": "Push-Mitteilungen sind auf dem Server nicht eingerichtet.",
+      "iosHint": "Auf dem iPhone zuerst Pantry über „Teilen“ → „Zum Home-Bildschirm“ hinzufügen und von dort öffnen.",
+      "failed": "Mitteilungen konnten nicht aktiviert werden."
+    },
+    "pin": {
+      "heading": "PIN ändern",
+      "current": "Aktuelle PIN",
+      "new": "Neue PIN (6 Ziffern)",
+      "repeat": "Neue PIN wiederholen",
+      "change": "PIN ändern",
+      "changed": "PIN geändert. Alle anderen Geräte brauchen jetzt die neue PIN.",
+      "mismatch": "Die neuen PINs stimmen nicht überein.",
+      "invalid": "Die neue PIN muss 6 Ziffern haben."
+    }
+  },
+  "errors": {
+    "unknown": "Etwas ist schiefgelaufen. Bitte erneut versuchen.",
+    "locked": "Gesperrt. Bitte die PIN eingeben.",
+    "wrong_pin": "Falsche PIN",
+    "too_many_attempts": "Zu viele Versuche. Bitte in {minutes, plural, one {# Minute} other {# Minuten}} erneut versuchen.",
+    "validation": "Bitte die markierten Felder prüfen.",
+    "bad_json": "Die Anfrage konnte nicht gelesen werden.",
+    "not_found": "Nicht gefunden.",
+    "network": "Keine Verbindung. Bitte später erneut versuchen.",
+    "supplier_has_products": "Archivieren geht erst, wenn keine Produkte mehr zugeordnet sind.",
+    "order_not_draft": "Diese Bestellung wurde schon gesendet.",
+    "already_on_order": "Dieses Produkt ist schon auf der Bestellung.",
+    "invalid_quantity": "Ungültige Menge.",
+    "idempotency_key_required": "Die Anfrage ist unvollständig. Bitte erneut senden.",
+    "idempotency_key_reused": "Diese Anfrage wurde schon für etwas anderes verwendet.",
+    "nothing_to_send": "Auf dieser Bestellung ist nichts zu senden.",
+    "setup_incomplete": "Bitte zuerst das Setup abschließen.",
+    "no_contact_for_channel": "Für diesen Bestellweg fehlt der Kontakt des Lieferanten.",
+    "order_not_sent": "Diese Bestellung ist nicht unterwegs.",
+    "line_not_sent": "Diese Position wurde nicht bestellt.",
+    "already_received": "Diese Position wurde schon angenommen.",
+    "not_failed": "Diese Bestellung ist nicht fehlgeschlagen.",
+    "bad_signature": "Ungültige Signatur.",
+    "pin_taken": "Bitte wählen Sie eine andere PIN.",
+    "unauthorized": "Bitte melden Sie sich an.",
+    "forbidden": "Diese Anfrage war nicht erlaubt.",
+    "wrong_credentials": "Benutzername oder Passwort ist falsch.",
+    "account_deactivated": "Dieses Konto ist deaktiviert. Bitte wenden Sie sich an Ihren Anbieter.",
+    "upload_file_too_large": "Die Datei ist zu groß (höchstens 2 MB).",
+    "upload_unreadable": "Die Datei konnte nicht gelesen werden. Verwenden Sie eine .xlsx- oder .csv-Datei aus der Vorlage.",
+    "upload_empty_file": "Die Datei ist leer.",
+    "upload_too_many_rows": "Die Datei hat zu viele Zeilen (höchstens 5000).",
+    "upload_unknown_column": "Unbekannte Spalte: {column}.",
+    "upload_missing_column": "Fehlende Spalte: {column}.",
+    "upload_no_update_columns": "Die Datei enthält keine Spalte zum Aktualisieren.",
+    "ask_not_configured": "Fragen ist noch nicht eingerichtet.",
+    "ask_unavailable": "Fragen ist gerade nicht verfügbar. Bitte erneut versuchen.",
+    "count_sheet_not_configured": "Zählen per Foto ist noch nicht eingerichtet.",
+    "count_sheet_failed": "Das Foto konnte nicht gelesen werden. Bitte versuchen Sie es mit einem klareren Foto erneut.",
+    "count_sheet_too_large": "Das Foto ist zu groß."
+  },
+  "fields": {
+    "required": "Pflichtfeld",
+    "invalid": "Bitte prüfen",
+    "invalidEmail": "Bitte eine gültige E-Mail-Adresse eingeben",
+    "invalidPhone": "Bitte im internationalen Format eingeben, z. B. +4915112345678",
+    "invalidNumber": "Bitte eine gültige Zahl eingeben",
+    "positiveNumber": "Muss größer als 0 sein",
+    "invalidTime": "Bitte als Uhrzeit eingeben, z. B. 06:15",
+    "invalidTimeZone": "Unbekannte Zeitzone"
+  },
+  "channel": {
+    "email": "E-Mail",
+    "whatsapp": "WhatsApp"
+  },
+  "language": {
+    "de": "Deutsch",
+    "en": "Englisch"
+  },
+  "setup": {
+    "progress": "Schritt {step} von {total}",
+    "step1Title": "Ihr Betrieb",
+    "step2Title": "Ihre Lieferanten",
+    "step2Intro": "Wählen Sie für jeden Lieferanten, wie Bestellungen verschickt werden. Weitere können Sie später hinzufügen.",
+    "businessName": "Name des Betriebs",
+    "language": "Sprache",
+    "timeZone": "Zeitzone",
+    "briefTime": "Uhrzeit des Morgenberichts",
+    "howToReach": "So erreichen wir Sie",
+    "alertEmail": "E-Mail",
+    "whatsapp": "WhatsApp-Nummer des Betriebs",
+    "whatsappHint": "Im internationalen Format, z. B. +4915112345678.",
+    "contactPerson": "Ansprechperson",
+    "deliveryAddress": "Lieferadresse",
+    "continue": "Weiter",
+    "start": "Start",
+    "back": "Zurück",
+    "addSupplier": "Lieferant hinzufügen",
+    "noSuppliers": "Noch keine Lieferanten. Sie können auch ohne starten.",
+    "supplierName": "Name",
+    "supplierContactEmail": "E-Mail des Lieferanten",
+    "supplierContactWhatsapp": "WhatsApp-Nummer des Lieferanten",
+    "removeSupplier": "Lieferant entfernen",
+    "needBusinessWhatsapp": "Für Bestellungen per WhatsApp brauchen wir die WhatsApp-Nummer Ihres Betriebs.",
+    "fixErrors": "Bitte die markierten Felder ausfüllen."
+  },
+  "product": {
+    "newTitle": "Neues Produkt",
+    "editTitle": "Produkt bearbeiten",
+    "name": "Name",
+    "unit": "Einheit",
+    "unitHint": "Wie Sie zählen, z. B. kg, L, Stück.",
+    "supplier": "Lieferant",
+    "chooseSupplier": "Lieferant wählen",
+    "onHand": "Bestand",
+    "dailyUse": "Tagesverbrauch",
+    "minStock": "Mindestbestand",
+    "maxOrder": "Max. Bestellmenge",
+    "step": "Schrittweite",
+    "threeNumbers": "Die drei Zahlen",
+    "threeNumbersHint": "Fällt der Bestand auf den Mindestbestand, kommt das Produkt mit der max. Bestellmenge auf die Bestellung.",
+    "duplicateWarning": "Bei diesem Lieferanten gibt es schon ein Produkt mit diesem Namen.",
+    "delete": "Produkt löschen",
+    "deleteConfirm": "Produkt wirklich löschen? Es verschwindet aus allen Entwürfen.",
+    "lastCounted": "Zuletzt gezählt: {when}",
+    "neverCounted": "Noch nie gezählt",
+    "count": "Zählen",
+    "edit": "Bearbeiten",
+    "daysLeft": "Reicht noch",
+    "notFound": "Dieses Produkt gibt es nicht."
+  },
+  "count": {
+    "title": "Zählen",
+    "previous": "Bisher: {value}",
+    "entered": "Gezählt",
+    "save": "Zählung speichern",
+    "saved": "Gespeichert",
+    "variance": "Abweichung: {value}",
+    "noChange": "Keine Abweichung",
+    "done": "Fertig",
+    "invalid": "Bitte eine Menge eingeben"
+  },
+  "orderMessage": {
+    "greeting": "Hallo {supplier}, Bestellung von {business}{hasDelivery, select, yes { zur Lieferung {delivery}} other {}}:",
+    "line": "• {product}{hasCode, select, yes { {code}} other {}} – {quantity} {unit}",
+    "address": "Lieferadresse: {address}",
+    "signoff": "Danke, {contact}",
+    "subject": "Bestellung von {business} – {date}"
+  },
+  "send": {
+    "byEmail": "Per E-Mail senden",
+    "byWhatsapp": "Per WhatsApp senden",
+    "sending": "Wird gesendet …",
+    "previewHeading": "Nachricht an {supplier}",
+    "previewLanguage": "Bestellsprache: {language}",
+    "to": "An: {recipient}",
+    "via": "Bestellweg: {channel}",
+    "change": "Ändern",
+    "offline": "Zum Senden wird eine Verbindung gebraucht.",
+    "sentEmail": "Gesendet. Die E-Mail ist unterwegs.",
+    "sentWhatsapp": "WhatsApp wird geöffnet. Bitte dort auf Senden tippen.",
+    "failed": "Senden fehlgeschlagen.",
+    "whatsappHint": "Öffnet WhatsApp mit der fertigen Nachricht.",
+    "sentWhatsappCloud": "Gesendet. Die WhatsApp-Nachricht ist unterwegs."
+  },
+  "receive": {
+    "title": "Lieferung annehmen",
+    "open": "Lieferung annehmen",
+    "receive": "Annehmen",
+    "receiveAll": "Alles annehmen",
+    "receiveRemaining": "Rest annehmen",
+    "ordered": "Bestellt: {value}",
+    "received": "Erhalten: {value}",
+    "difference": "Abweichung: {value}",
+    "exact": "Wie bestellt",
+    "complete": "Alles erhalten.",
+    "quantityLabel": "Erhalten {product}"
+  },
+  "briefText": {
+    "low": "{count, plural, =0 {Nichts ist am Minimum.} one {# Artikel ist am Minimum.} other {# Artikel sind am Minimum.}}",
+    "ready": "{count, plural, one {# Bestellung ist bereit: {suppliers}.} other {# Bestellungen sind bereit: {suppliers}.}}",
+    "cutoff": "Erster Bestellschluss: {supplier}, {cutoff}.",
+    "arriving": "{count, plural, one {# Lieferung ist unterwegs.} other {# Lieferungen sind unterwegs.}}",
+    "trend": "{product}: Verbrauch {direction, select, up {gestiegen} other {gesunken}} um {percent} %.",
+    "speech": {
+      "nothing": "Heute ist nichts zu bestellen.",
+      "atMinimum": "Am oder unter dem Minimum: {products}.",
+      "more": "Und {count} weitere."
+    },
+    "reason": {
+      "empty": "Nichts mehr da, Minimum {min} {unit}",
+      "below_min": "{onHand} {unit} da, Minimum {min} {unit}",
+      "at_min": "{onHand} {unit} da, genau am Minimum"
+    },
+    "state": {
+      "on_draft": "Auf der Bestellung",
+      "on_order": "Bestellt",
+      "removed": "Von der Bestellung genommen",
+      "none": "Nicht bestellt"
+    }
+  },
+  "alerts": {
+    "sendFailed": "Bestellung an {supplier} nicht zugestellt",
+    "sendFailedBody": "Tippen, um es erneut zu versuchen oder anders zu senden.",
+    "openOrder": "Bestellung öffnen: {url}"
+  },
+  "install": {
+    "ios": "Tipp: Über „Teilen“ → „Zum Home-Bildschirm“ wird Pantry zur App mit Mitteilungen.",
+    "dismiss": "Ausblenden"
+  },
+  "outbox": {
+    "pending": "{count, plural, one {# Änderung wartet} other {# Änderungen warten}} auf eine Verbindung und wird automatisch gesendet.",
+    "paused": "Das Gerät ist gesperrt. Nach der PIN werden die Änderungen gesendet.",
+    "unlock": "PIN eingeben",
+    "conflicts": "{count, plural, one {# Änderung konnte} other {# Änderungen konnten}} nicht übernommen werden:",
+    "conflictUnknown": "Unbekannter Fehler",
+    "dismiss": "Verstanden",
+    "savedOffline": "Offline gespeichert. Wird gesendet, sobald eine Verbindung besteht."
+  },
+  "failure": {
+    "title": "Nicht zugestellt",
+    "text": "Die Bestellung an {supplier} ist nicht angekommen.",
+    "retry": "Erneut senden",
+    "other": "Anders senden",
+    "otherEmail": "Per E-Mail senden",
+    "otherWhatsapp": "Per WhatsApp senden",
+    "retried": "Wird erneut gesendet."
+  },
+  "history": {
+    "title": "Verlauf",
+    "link": "Bestellverlauf",
+    "empty": "Noch keine erhaltenen Bestellungen.",
+    "ordered": "Bestellt",
+    "received": "Erhalten",
+    "difference": "Abweichung",
+    "receivedOn": "Erhalten am {date}",
+    "partial": "Teilweise erhalten"
+  },
+  "deliveryStatus": {
+    "queued": "Unterwegs zum Lieferanten",
+    "delivered": "Zugestellt",
+    "failed": "Nicht zugestellt",
+    "unknown": "Über WhatsApp gesendet"
+  },
+  "admin": {
+    "signIn": {
+      "title": "Admin-Anmeldung",
+      "subtitle": "Pantry-Verwaltung",
+      "username": "Benutzername",
+      "password": "Passwort",
+      "submit": "Anmelden",
+      "failed": "Anmeldung fehlgeschlagen. Bitte versuchen Sie es erneut."
+    },
+    "nav": {
+      "label": "Admin-Navigation",
+      "brand": "Pantry-Admin",
+      "businesses": "Betriebe",
+      "products": "Produkte",
+      "pins": "PIN & Geräte",
+      "audit": "Protokoll",
+      "signOut": "Abmelden",
+      "currentBusiness": "Aktueller Betrieb",
+      "theme": "Darstellung",
+      "theme_light": "Hell",
+      "theme_dark": "Dunkel",
+      "theme_system": "Auto"
+    },
+    "businesses": {
+      "title": "Betriebe",
+      "new": "Neuer Betrieb",
+      "empty": "Noch keine Betriebe.",
+      "unnamed": "Betrieb ohne Namen",
+      "counts": "{products, plural, one {# Produkt} other {# Produkte}} · {suppliers, plural, one {# Lieferant} other {# Lieferanten}}",
+      "deactivated": "Deaktiviert",
+      "notSetUp": "Nicht eingerichtet",
+      "form": {
+        "create": "Betrieb anlegen",
+        "save": "Änderungen speichern",
+        "saved": "Gespeichert",
+        "failed": "Bitte prüfen Sie die markierten Felder.",
+        "pin": "PIN (6 Ziffern)",
+        "pinHint": "Leer lassen, um eine zufällige PIN zu erzeugen. Sie wird einmal angezeigt.",
+        "pinOnce": "Geben Sie dem Kunden diese PIN jetzt weiter. Sie kann später unter PIN & Geräte nachgeschlagen werden.",
+        "done": "Fertig"
+      },
+      "pin": {
+        "heading": "Kunden-PIN",
+        "hasPin": "Dieser Betrieb hat eine PIN. Sie bleibt gültig, bis sie geändert wird.",
+        "noPin": "Dieser Betrieb hat noch keine PIN.",
+        "new": "Neue PIN (6 Ziffern)",
+        "set": "PIN setzen",
+        "generate": "PIN erzeugen",
+        "changed": "PIN geändert.",
+        "shownOnce": "Neue PIN, einmalig angezeigt:",
+        "locksDevices": "Mit einer neuen PIN sind alle Geräte dieses Betriebs gesperrt, bis sie die neue PIN eingeben."
+      },
+      "status": {
+        "heading": "Kontostatus",
+        "active": "Dieser Betrieb ist aktiv.",
+        "inactive": "Dieser Betrieb ist deaktiviert. Seine Geräte sind gesperrt, und er erhält keine Erinnerungen oder Warnungen.",
+        "deactivate": "Deaktivieren",
+        "reactivate": "Reaktivieren",
+        "confirmDeactivate": "Diesen Betrieb deaktivieren? Seine Geräte werden sofort gesperrt. Daten und PIN bleiben erhalten."
+      },
+      "delete": {
+        "heading": "Betrieb löschen",
+        "warning": "Dies löscht den Betrieb und alle seine Daten dauerhaft: Produkte, Bestand, Lieferanten, Bestellungen, Geräte und Push-Abos. Das kann nicht rückgängig gemacht werden. Die PIN wird wieder frei.",
+        "confirmLabel": "Zur Bestätigung den Namen des Betriebs eingeben",
+        "delete": "Endgültig löschen",
+        "mismatch": "Der Name stimmt nicht überein."
+      },
+      "active": "Aktiv"
+    },
+    "products": {
+      "title": "Produkt-Upload",
+      "intro": "Produktkatalog eines Kunden aus einer Excel- oder CSV-Datei laden oder aktualisieren. Jeder Upload betrifft genau einen Betrieb.",
+      "noBusinesses": "Legen Sie zuerst einen Betrieb an.",
+      "business": "Betrieb",
+      "kind": "Was hochladen",
+      "kindCreate": "Neue Produkte",
+      "kindUpdate": "Produkte aktualisieren",
+      "createHelp": "Legt neue Produkte an. Pflicht: Product ID, Product name, Opening stock. Optional: Minimum stock, Daily usage, Maximum order.",
+      "updateHelp": "Aktualisiert bestehende Produkte anhand der Product ID. Nur die Spalten in der Datei ändern sich, eine leere Zelle lässt den Wert unverändert.",
+      "download": {
+        "create": "Vorlage: neue Produkte",
+        "update": "Vorlage: Produkte aktualisieren"
+      },
+      "file": "Datei (.xlsx oder .csv, höchstens 2 MB)",
+      "check": "Datei prüfen",
+      "preview": "Vorschau",
+      "toCreate": "{count, plural, one {# Produkt wird angelegt} other {# Produkte werden angelegt}}",
+      "toUpdate": "{count, plural, one {# Produkt wird aktualisiert} other {# Produkte werden aktualisiert}}",
+      "rejected": "{count, plural, one {# Zeile abgelehnt} other {# Zeilen abgelehnt}}",
+      "validOnly": "Nur gültige Zeilen importieren",
+      "nothingImported": "Solange eine Zeile einen Fehler hat, wird nichts importiert.",
+      "import": "Importieren",
+      "result": "Ergebnis des Imports",
+      "resultLine": "Angelegt {created}, aktualisiert {updated}, abgelehnt {rejected}.",
+      "failed": "Die Datei konnte nicht verarbeitet werden.",
+      "row": "Zeile",
+      "column": "Spalte",
+      "reason": "Fehler",
+      "errors": {
+        "required": "Ein Wert ist erforderlich.",
+        "duplicate_in_file": "Diese Product ID kommt mehrfach in der Datei vor.",
+        "already_exists": "Ein Produkt mit dieser ID gibt es schon.",
+        "unknown_product": "Es gibt kein Produkt mit dieser ID.",
+        "invalid_number": "Keine gültige, nicht negative Zahl.",
+        "max_below_min": "Die maximale Bestellmenge liegt unter dem Mindestbestand."
+      }
+    },
+    "state": {
+      "errorTitle": "Etwas ist schiefgelaufen",
+      "errorText": "Diese Ansicht konnte nicht geladen werden. Versuchen Sie es erneut.",
+      "retry": "Erneut versuchen",
+      "noAudit": "Noch keine Aktionen protokolliert.",
+      "noPins": "Noch keine Betriebe."
+    },
+    "audit": {
+      "title": "Protokoll",
+      "time": "Zeit",
+      "admin": "Admin",
+      "business": "Betrieb",
+      "action": "Aktion"
+    },
+    "pins": {
+      "title": "PIN & Geräte",
+      "intro": "PIN-Status und entsperrte Geräte je Betrieb. Die aktuelle PIN wird angezeigt, damit Sie sie einem Kunden nennen können, der sie vergessen hat. Eine PIN, die vor dieser Funktion gesetzt wurde, kann nicht angezeigt werden: Setzen Sie eine neue.",
+      "business": "Betrieb",
+      "pin": "PIN",
+      "devices": "Entsperrte Geräte",
+      "set": "Gesetzt",
+      "notKept": "Nicht verfügbar. Setzen Sie eine neue PIN, um sie hier zu sehen.",
+      "none": "Keine PIN",
+      "changedAt": "Geändert {date}",
+      "locked": "Gesperrt",
+      "manage": "Verwalten"
+    }
+  },
+  "notSetUp": {
+    "title": "Noch nicht eingerichtet",
+    "text": "Ihr Konto ist noch nicht bereit. Bitte wenden Sie sich an Ihren Anbieter."
+  },
+  "ask": {
+    "title": "Fragen",
+    "kicker": "Antworten aus Ihren eigenen Zahlen",
+    "intro": "Fragen Sie nach Bestand, Verbrauch, Bestellungen oder Lieferanten. Sie bekommen erst die Zahl und darunter die Rechnung. Sie können auch einen neuen Bestand ansagen; gespeichert wird erst, wenn Sie bestätigen.",
+    "suggestions": {
+      "low": "Welche Produkte sind am Mindestbestand?",
+      "item": "Wie viel Butter haben wir?",
+      "update": "Setze den Butterbestand auf 14"
+    },
+    "placeholder": "Nach Bestand oder Bestellungen fragen",
+    "send": "Fragen",
+    "mic": "Sprechen",
+    "micStop": "Sprechen beenden",
+    "working": "Rechnung",
+    "connecting": "Verbinde …",
+    "listening": "Ich höre zu … fragen Sie los",
+    "answering": "Antwortet …",
+    "offline": "Keine Verbindung. Fragen braucht Internet.",
+    "proposalTitle": "Bestand ändern?",
+    "confirm": "Bestätigen",
+    "dismiss": "Jetzt nicht",
+    "state": {
+      "applied": "Als Zählung gespeichert.",
+      "dismissed": "Nicht gespeichert.",
+      "failed": "Konnte nicht gespeichert werden. Bitte erneut versuchen."
+    },
+    "problem": {
+      "notConfigured": "Fragen ist noch nicht eingerichtet. Ihr Administrator muss es verbinden.",
+      "unavailable": "Fragen ist gerade nicht verfügbar. Bitte erneut versuchen.",
+      "micDenied": "Das Mikrofon ist blockiert. Erlauben Sie es im Browser oder tippen Sie Ihre Frage.",
+      "error": "Das Gespräch wurde unterbrochen. Bitte erneut versuchen."
+    },
+    "change": "{before} {unit} → {after} {unit}"
+  },
+  "scan": {
+    "title": "Zählen per Foto",
+    "intro": "Fotografieren Sie Ihre handgeschriebene Zählliste. Die App liest jede Zeile und schlägt Bestände vor. Gespeichert wird erst nach Ihrer Bestätigung.",
+    "privacy": "Das Foto wird zum Lesen an einen Texterkennungsdienst und ein KI-Modell gesendet. Es wird nicht gespeichert.",
+    "choose": "Foto aufnehmen oder wählen",
+    "reading": "Liste wird gelesen …",
+    "reviewHint": "Prüfen Sie jede Zeile. Markierte Zeilen werden beim Bestätigen gespeichert. Zeilen, die geprüft werden müssen, sind erst nach Ihrer Markierung dabei.",
+    "include": "Bestand speichern für: {text}",
+    "product": "Produkt",
+    "quantity": "Gezählte Menge",
+    "before": "Vorher: {value}",
+    "noChange": "Keine Abweichung",
+    "variance": "Abweichung: {value}",
+    "status": {
+      "matched": "Erkannt",
+      "needs-checking": "Bitte prüfen",
+      "unmatched": "Kein Treffer",
+      "struck-out": "Durchgestrichen",
+      "duplicate": "Wiederholte Zeile"
+    },
+    "reason": {
+      "no-quantity": "Keine Menge in dieser Zeile. Geben Sie sie zum Speichern ein.",
+      "bad-quantity": "Die Menge konnte nicht gelesen werden. Geben Sie sie zum Speichern ein.",
+      "unit-mismatch": "Auf der Liste steht „{unit}“, das passt nicht zur Einheit dieses Produkts.",
+      "zero-from-letter": "Als 0 gelesen. Bitte bestätigen Sie, dass es eine Null ist.",
+      "conflicting-counts": "Die Liste zählt dieses Produkt zweimal mit unterschiedlichen Zahlen."
+    },
+    "outcome": {
+      "saved": "Gespeichert",
+      "queued": "Offline gespeichert",
+      "failed": "Fehlgeschlagen"
+    },
+    "confirm": "{count, plural, =0 {Bestände speichern} one {# Bestand speichern} other {# Bestände speichern}}",
+    "saving": "Speichern …",
+    "done": "Fertig"
+  }
+}

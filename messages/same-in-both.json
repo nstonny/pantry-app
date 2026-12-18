@@ -1,0 +1,22 @@
+[
+  "app.name",
+  "app.shortName",
+  "common.optional",
+  "common.stepperLabel",
+  "unlock.pinLabel",
+  "settings.language.de",
+  "settings.language.en",
+  "channel.whatsapp",
+  "setup.start",
+  "suppliers.name",
+  "product.name",
+  "setup.supplierName",
+  "stock.filters.label",
+  "common.quantity",
+  "orderMessage.line",
+  "brief.dateHeading",
+  "admin.nav.theme_system",
+  "admin.audit.admin",
+  "admin.pins.pin",
+  "ask.change"
+]

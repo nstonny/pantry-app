@@ -1,0 +1,71 @@
+@import 'tailwindcss';
+
+/* Warm & Organic tokens (2026-11-10): forest green, ivory, terracotta, beige. */
+@theme {
+  --font-display: var(--font-fraunces), 'Fraunces', Georgia, serif;
+  --font-body: var(--font-figtree), 'Figtree', system-ui, sans-serif;
+
+  /* Paper is also hard-coded in app/layout.tsx (viewport) and app/manifest.ts; keep all three in step. */
+  --color-paper: #faf5ec;
+  --color-surface: #fffdf8;
+  --color-ink: #1f2a22;
+  --color-ink-muted: #6a6354;
+  --color-rule: #ece3d2;
+  /* Strokes of controls (inputs, toggles, keypad): 3.6:1 on surface, WCAG 1.4.11. Dividers keep `rule`. */
+  --color-control: #8f8570;
+  --color-accent: #3b7d5a;
+  --color-accent-ink: #24573f;
+  --color-accent-deep: #17402c;
+  --color-accent-soft: #e4eedf;
+  --color-danger: #a8281f;
+  --color-danger-soft: #fbe4df;
+  --color-warn: #9a4423;
+  --color-warn-soft: #f8e3d6;
+  --color-ok: #3b7d5a;
+
+  --radius-sm: 0.75rem;
+  --shadow-card: 0 1px 2px rgb(70 50 20 / 0.06), 0 6px 20px rgb(70 50 20 / 0.08);
+}
+
+@layer base {
+  html {
+    background: var(--color-paper);
+    color: var(--color-ink);
+    font-family: var(--font-body);
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    min-height: 100dvh;
+    background: var(--color-paper);
+  }
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+    font-weight: 600;
+    letter-spacing: -0.01em;
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 2px;
+  }
+  ::selection {
+    background: var(--color-accent-soft);
+  }
+}
+
+@utility tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+@utility hairline {
+  border-color: var(--color-rule);
+  border-width: 0 0 1px 0;
+}
+
+/* White rounded panel that sits on the pale page. */
+@utility card {
+  background: var(--color-surface);
+  border-radius: 1rem;
+  box-shadow: var(--shadow-card);
+}
