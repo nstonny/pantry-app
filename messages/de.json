@@ -610,7 +610,7 @@
     },
     "problem": {
       "notConfigured": "Fragen ist noch nicht eingerichtet. Ihr Administrator muss es verbinden.",
-      "unavailable": "Fragen ist gerade nicht verfügbar. Bitte erneut versuchen.",
+      "unavailable": "Fragen ist vorübergehend nicht verfügbar. Bitte später erneut versuchen.",
       "micDenied": "Das Mikrofon ist blockiert. Erlauben Sie es im Browser oder tippen Sie Ihre Frage.",
       "error": "Das Gespräch wurde unterbrochen. Bitte erneut versuchen."
     },

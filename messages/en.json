@@ -610,7 +610,7 @@
     },
     "problem": {
       "notConfigured": "Ask is not set up yet. Your administrator needs to connect it.",
-      "unavailable": "Ask is not available right now. Please try again.",
+      "unavailable": "Ask is temporarily unavailable. Please try again later.",
       "micDenied": "The microphone is blocked. Allow it in your browser, or type your question.",
       "error": "The conversation was interrupted. Please try again."
     },

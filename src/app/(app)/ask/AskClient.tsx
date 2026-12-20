@@ -5,6 +5,7 @@ import { useTranslations } from 'next-intl';
 import { ConversationProvider, useConversation } from '@elevenlabs/react';
 import type { CountProposal } from '@/domain/ask';
 import { api } from '@/client/api';
+import { problemFor } from '@/client/ask/problem';
 import { buildAskTools, type AnswerCard } from '@/client/ask/tools';
 import { useOnline } from '@/client/useOnline';
 
@@ -69,8 +70,19 @@ function Ask() {
         add({ id: uid(), kind: 'agent', text: message });
       }
     },
-    onError: () => setProblem('error'),
-    onDisconnect: () => setVoice(false),
+    onError: (message, context) => {
+      // The screen only says something went wrong; the console keeps the real reason.
+      console.error('[ask] error:', message, context);
+      setProblem((cur) => cur ?? 'error');
+    },
+    onDisconnect: (details) => {
+      setVoice(false);
+      const found = problemFor(details);
+      if (found) {
+        console.error('[ask] disconnected:', details);
+        setProblem(found);
+      }
+    },
   });
   const { status, isSpeaking, sendUserMessage, sendContextualUpdate, startSession, endSession } =
     conversation;
